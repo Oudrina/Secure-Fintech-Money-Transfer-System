@@ -10,18 +10,33 @@ import lombok.Setter;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
+@Table(
+        name = "accounts",
+        uniqueConstraints = {
+                @UniqueConstraint(
+                        name = "uk_accounts_account_number",
+                        columnNames = "account_number"
+                )
+        }
+)
+
 @Entity
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
 @Setter
+
 public class Account {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    @Column(unique = true, nullable = false)
+    @Version
+    private Long version;
 
+    @Column(name = "account_number",
+            unique = true,
+            nullable = false)
     private String accountNumber;
 
     @Enumerated(EnumType.STRING)
@@ -36,15 +51,17 @@ public class Account {
     @Column(nullable = false)
     private AccountStatus status;
 
+
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn( name = "customer_id", nullable = false)
+    @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
+    @Column(nullable = false)
     private LocalDateTime createdAt;
 
 
     @PrePersist
-    public void prePersist() {
+    protected void prePersist() {
         createdAt = LocalDateTime.now();
     }
 }

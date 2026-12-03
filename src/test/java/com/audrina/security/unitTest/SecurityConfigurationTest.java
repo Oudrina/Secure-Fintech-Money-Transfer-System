@@ -1,5 +1,6 @@
-package com.audrina.security;
+package com.audrina.security.unitTest;
 
+import com.audrina.security.SecurityApplication;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
